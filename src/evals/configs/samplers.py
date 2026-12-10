@@ -16,13 +16,13 @@ from evals.samplers.applied_samplers.tavily_sampler import (
     TavilyResearchSampler,
     TavilySampler,
 )
+from evals.samplers.applied_samplers.webscour_sampler import WebscourSampler
 from evals.samplers.applied_samplers.you_search_sampler import (
     YouFinanceResearchSampler,
     YouLivecrawlSampler,
     YouResearchSampler,
     YouSearchHighlightsSampler,
 )
-
 
 SAMPLERS = [
     YouLivecrawlSampler(
@@ -142,10 +142,27 @@ SAMPLERS = [
         search_effort="high",
         timeout=3000,
     ),
+    WebscourSampler(
+        sampler_name="webscour_local",
+        api_key="keyless",  # local CLI, no key required; BaseSampler rejects falsy api_key
+        max_results=10,
+    ),
+    WebscourSampler(
+        sampler_name="webscour_local_deep",
+        api_key="keyless",
+        max_results=10,
+        deep=True,
+    ),
 ]
 
-# Samplers excluded from default runs due to high cost or long latency
-EXCLUDE_KEYWORDS = ["research", "parallel_pro", "parallel_ultra", 'perplexity_finance_historical_lookup']
+# Samplers excluded from default runs due to high cost, long latency, or local binary requirement
+EXCLUDE_KEYWORDS = [
+    "research",
+    "parallel_pro",
+    "parallel_ultra",
+    "perplexity_finance_historical_lookup",
+    "webscour",
+]
 
 NON_RESEARCH_SAMPLERS = [
     sampler.sampler_name
